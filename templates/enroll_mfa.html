@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  :root {
+    --card-surface: #111827;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --input-bg: #0B0F17;
+    --border-glow: rgba(56, 189, 248, 0.35);
+    --cyan-accent: #38BDF8;
+    --text-primary: #F8FAFC;
+    --text-muted-custom: #94A3B8;
+  }
+
+  .enroll-container {
+    min-height: calc(75vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+  }
+
+  .form-card {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    padding: 2.25rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan-accent), transparent);
+  }
+
+  .mfa-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--cyan-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .form-card h2 {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 0.35rem;
+  }
+
+  .enroll-sub {
+    color: var(--text-muted-custom);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+
+  /* Key Display Alert Box */
+  .secret-card-box {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: #FDE68A;
+  }
+
+  .secret-code-tag {
+    font-family: monospace;
+    font-size: 1.05rem;
+    color: #38BDF8;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+    word-break: break-all;
+    user-select: all;
+    display: inline-block;
+    margin-top: 0.25rem;
+  }
+
+  .form-label {
+    color: #CBD5E1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .otp-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 1.35rem;
+    letter-spacing: 0.3em;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .otp-input:focus {
+    background-color: var(--input-bg);
+    border-color: var(--cyan-accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    color: #FFFFFF;
+    outline: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #0284C7 0%, #0369A1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #0369A1 0%, #075985 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+  }
+
+  .teaching-note {
+    font-size: 0.775rem;
+    color: var(--text-muted-custom);
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--card-border);
+  }
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div class="enroll-container">
+  <div class="form-card">
+    <div class="mfa-icon-box">
+      <i data-lucide="key" style="width: 24px; height: 24px;"></i>
+    </div>
+
+    <h2>Set up authenticator MFA</h2>
+    <p class="enroll-sub">In an authenticator app, add an account manually using this secret. Keep it private.</p>
+
+    <!-- Account & Secret Key Display -->
+    <div class="secret-card-box">
+      <div><strong>Account:</strong> <span class="text-white">{{ username }}</span></div>
+      <div class="mt-2"><strong>Secret:</strong><br><code class="secret-code-tag">{{ secret }}</code></div>
+    </div>
+
+    <p class="text-center small mb-3" style="color: var(--text-muted-custom);">
+      Then enter the current 6-digit code from your authenticator app.
+    </p>
+
+    <form method="post">
+      <label class="form-label d-block text-center">6-digit code</label>
+      <input 
+        class="form-control otp-input mb-3" 
+        name="code" 
+        inputmode="numeric" 
+        pattern="[0-9]{6}" 
+        maxlength="6" 
+        placeholder="000000" 
+        autocomplete="one-time-code" 
+        required 
+        autofocus
+      >
+      <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2">
+        <span>Verify and finish</span>
+        <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+      </button>
+    </form>
+
+    <p class="teaching-note">
+      For a real deployment, show a QR code over HTTPS and never expose the secret in logs or to other users. This teaching version displays the secret to simplify setup.
+    </p>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+{% endblock %}

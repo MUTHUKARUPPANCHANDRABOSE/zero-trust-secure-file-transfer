@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  :root {
+    --card-surface: #111827;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --input-bg: #0B0F17;
+    --cyan-accent: #38BDF8;
+    --text-muted-custom: #94A3B8;
+  }
+
+  .stepup-container {
+    min-height: calc(75vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+  }
+
+  .form-card {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    padding: 2.25rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #EF4444, transparent);
+  }
+
+  .alert-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #F87171;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .form-card h2 {
+    color: #F8FAFC;
+    font-weight: 700;
+    font-size: 1.45rem;
+    text-align: center;
+    margin-bottom: 0.35rem;
+  }
+
+  .stepup-sub {
+    color: var(--text-muted-custom);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-bottom: 1.75rem;
+    line-height: 1.5;
+  }
+
+  .form-label {
+    color: #CBD5E1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .otp-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: #F8FAFC;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 1.35rem;
+    letter-spacing: 0.3em;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .otp-input:focus {
+    background-color: var(--input-bg);
+    border-color: #EF4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    color: #FFFFFF;
+    outline: none;
+  }
+
+  .btn-danger {
+    background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-danger:hover {
+    background: linear-gradient(180deg, #B91C1C 0%, #991B1B 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+    color: #FFFFFF;
+  }
+
+  .security-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div class="stepup-container">
+  <div class="form-card text-center">
+    <div class="alert-icon-box">
+      <i data-lucide="shield-alert" style="width: 26px; height: 26px;"></i>
+    </div>
+
+    <div>
+      <span class="security-tag">
+        <i data-lucide="lock" style="width: 12px; height: 12px;"></i>
+        Adaptive Step-Up Verification
+      </span>
+    </div>
+
+    <h2>Extra verification required</h2>
+    <p class="stepup-sub">
+      This is a <strong class="text-white">confidential</strong> file. Adaptive policy requires a fresh authenticator code before download.
+    </p>
+
+    <form method="post" action="{{ url_for('step_up_mfa') }}">
+      <input type="hidden" name="file_id" value="{{ record['id'] }}">
+      
+      <div class="mb-3 text-start">
+        <label class="form-label d-block text-center">Current 6-digit authenticator code</label>
+        <input 
+          class="form-control otp-input mb-3" 
+          name="code" 
+          inputmode="numeric" 
+          pattern="[0-9]{6}" 
+          maxlength="6" 
+          placeholder="000000" 
+          autocomplete="one-time-code" 
+          required 
+          autofocus
+        >
+      </div>
+
+      <button class="btn btn-danger d-flex align-items-center justify-content-center gap-2">
+        <i data-lucide="download" style="width: 18px; height: 18px;"></i>
+        <span>Verify and download</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Audit logs (latest 200)</h2>
+<div class="table-responsive"><table class="table table-sm table-striped">
+<thead><tr><th>Time (UTC)</th><th>User</th><th>Action</th><th>Result</th><th>File ID</th><th>Details</th></tr></thead>
+<tbody>{% for log in logs %}
+<tr><td>{{ log['created_at'] }}</td><td>{{ log['username'] or '—' }}</td><td>{{ log['action'] }}</td><td>{{ log['result'] }}</td><td>{{ log['file_id'] or '—' }}</td><td>{{ log['details'] }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endblock %}

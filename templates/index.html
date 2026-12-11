@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Scoped Styling -->
+<style>
+  :root {
+    --card-bg: #111827;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --hover-border: rgba(56, 189, 248, 0.4);
+    --accent: #38BDF8;
+  }
+
+  .hero-box {
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 50%),
+                linear-gradient(180deg, #111827 0%, #0B0F17 100%);
+    border: 1px solid var(--card-border);
+  }
+
+  .feature-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .feature-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--hover-border);
+  }
+
+  .icon-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    margin-bottom: 0.85rem;
+  }
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Hero Section -->
+<div class="p-5 rounded-4 hero-box text-center shadow-lg my-3">
+  <h1 class="display-5 fw-bold text-white mb-3">Adaptive Zero-Trust Secure File Transfer</h1>
+  <p class="text-secondary mx-auto mb-4" style="max-width: 600px; font-size: 1.05rem;">
+    Secure file transfer with user authentication, team access controls, adaptive step-up MFA, and real-time SHA-256 integrity verification.
+  </p>
+  
+  <div class="d-flex justify-content-center gap-3">
+    <a class="btn btn-primary btn-lg px-4 fw-semibold" href="{{ url_for('register') }}">
+      Create Account
+    </a>
+    <a class="btn btn-outline-light btn-lg px-4 fw-semibold" href="{{ url_for('login') }}">
+      Sign In
+    </a>
+  </div>
+</div>
+
+<!-- 4 Exact Features Grid -->
+<div class="row g-3 mt-2">
+  <div class="col-md-3">
+    <div class="card h-100 feature-box p-3 shadow-sm">
+      <div class="card-body">
+        <div class="icon-circle">
+          <i data-lucide="shield" style="width: 22px; height: 22px;"></i>
+        </div>
+        <h5 class="card-title text-white fw-bold mb-2">TLS Encryption</h5>
+        <p class="card-text text-secondary small">
+          Encrypts all communication between your browser and the server so credentials and files cannot be intercepted.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card h-100 feature-box p-3 shadow-sm">
+      <div class="card-body">
+        <div class="icon-circle">
+          <i data-lucide="smartphone" style="width: 22px; height: 22px;"></i>
+        </div>
+        <h5 class="card-title text-white fw-bold mb-2">Step-Up MFA</h5>
+        <p class="card-text text-secondary small">
+          Requires a 6-digit authenticator code at login, and re-prompts for verification when downloading confidential files.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card h-100 feature-box p-3 shadow-sm">
+      <div class="card-body">
+        <div class="icon-circle">
+          <i data-lucide="users" style="width: 22px; height: 22px;"></i>
+        </div>
+        <h5 class="card-title text-white fw-bold mb-2">Team Permissions</h5>
+        <p class="card-text text-secondary small">
+          Restricts files strictly to the assigned team and owner. Users outside the team are blocked from viewing or downloading.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card h-100 feature-box p-3 shadow-sm">
+      <div class="card-body">
+        <div class="icon-circle">
+          <i data-lucide="hash" style="width: 22px; height: 22px;"></i>
+        </div>
+        <h5 class="card-title text-white fw-bold mb-2">SHA-256 Integrity</h5>
+        <p class="card-text text-secondary small">
+          Calculates file hashes before download. If any file has been modified or tampered with on the drive, the download is blocked.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+{% endblock %}

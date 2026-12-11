@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  :root {
+    --card-surface: #111827;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --input-bg: #0B0F17;
+    --border-glow: rgba(56, 189, 248, 0.35);
+    --cyan-accent: #38BDF8;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1; /* High contrast bright grey */
+    --text-muted-bright: #94A3B8; /* Fully readable muted text */
+  }
+
+  .dashboard-header {
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .header-subtext {
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--cyan-accent);
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.825rem;
+    font-weight: 600;
+  }
+
+  .dashboard-card {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.75rem;
+  }
+
+  .card-section-title {
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+  }
+
+  .form-control, .form-select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  .form-control:focus, .form-select:focus {
+    background-color: var(--input-bg);
+    border-color: var(--cyan-accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    color: #FFFFFF;
+    outline: none;
+  }
+
+  .form-select option, .form-select optgroup {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+  }
+
+  .btn-upload {
+    background: linear-gradient(180deg, #0284C7 0%, #0369A1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-upload:hover {
+    background: linear-gradient(180deg, #0369A1 0%, #075985 100%);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+    color: #FFFFFF;
+  }
+
+  .upload-note {
+    color: var(--text-muted-bright) !important;
+    font-size: 0.825rem;
+    font-weight: 500;
+  }
+
+  /* Table Custom High-Visibility */
+  .table-custom {
+    color: var(--text-primary);
+    vertical-align: middle;
+    margin-bottom: 0;
+  }
+
+  .table-custom th {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #CBD5E1 !important; /* Clearly readable column headers */
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.85rem 1rem;
+  }
+
+  .table-custom td {
+    background-color: transparent;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary) !important; /* Visible text for Owner, Size, etc. */
+  }
+
+  .table-custom td.filename-cell {
+    color: #FFFFFF !important;
+    font-weight: 600;
+  }
+
+  .table-custom td.owner-cell {
+    color: #E2E8F0 !important; /* Makes 'leo', 'hari' clearly visible */
+    font-weight: 500;
+  }
+
+  .table-custom td.size-cell {
+    color: #CBD5E1 !important; /* Makes 55.3 KB clearly visible */
+    font-family: monospace;
+    font-size: 0.85rem;
+  }
+
+  /* Sensitivity Badges */
+  .badge-confidential {
+    background: rgba(239, 68, 68, 0.2);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.775rem;
+    font-weight: 600;
+  }
+
+  .badge-internal {
+    background: rgba(245, 158, 11, 0.2);
+    color: #FDE68A;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.775rem;
+    font-weight: 600;
+  }
+
+  .badge-public {
+    background: rgba(16, 185, 129, 0.2);
+    color: #A7F3D0;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.775rem;
+    font-weight: 600;
+  }
+
+  .badge-team {
+    background: rgba(56, 189, 248, 0.15);
+    color: #7DD3FC;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.775rem;
+    font-weight: 600;
+  }
+
+  .hash-cell {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #38BDF8;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.3rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid var(--card-border);
+    display: inline-block;
+  }
+
+  .btn-download {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    font-size: 0.825rem;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-download:hover {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--cyan-accent);
+    color: #FFFFFF;
+  }
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Header Info -->
+<div class="dashboard-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div>
+    <h2 class="text-white fw-bold mb-1">Dashboard</h2>
+    <p class="header-subtext">
+      Welcome, <strong class="text-white">{{ user['username'] }}</strong>. Role: <span class="badge bg-secondary text-uppercase">{{ user['role'] }}</span>. Requests are checked against file ownership and recipient permissions.
+    </p>
+  </div>
+  <div>
+    <span class="user-badge">
+      <i data-lucide="shield-check" style="width: 15px; height: 15px;"></i>
+      Zero-Trust Session Active
+    </span>
+  </div>
+</div>
+
+<!-- Upload Section -->
+<div class="dashboard-card">
+  <div class="card-section-title">
+    <i data-lucide="upload-cloud" style="width: 20px; height: 20px; color: var(--cyan-accent);"></i>
+    <span>Upload a file</span>
+  </div>
+
+  <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+    <div class="row g-3">
+      <div class="col-md-5">
+        <label class="form-label">Choose file</label>
+        <input type="file" class="form-control" name="file" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Sensitivity</label>
+        <select class="form-select" name="sensitivity">
+          <option value="public">Public</option>
+          <option value="internal" selected>Internal</option>
+          <option value="confidential">Confidential</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Share with (optional)</label>
+        <select class="form-select" name="recipient_id">
+          <option value="">Private to me</option>
+          <option value="all">🌐 Everyone (All Users)</option>
+          
+          <optgroup label="Groups">
+            <option value="group:engineering">Engineering Team</option>
+            <option value="group:sales">Sales Team</option>
+          </optgroup>
+          
+          <optgroup label="Specific Person">
+            {% for other in users %}
+              {% if other['id'] != user['id'] %}
+                <option value="{{ other['id'] }}">{{ other['username'] }}</option>
+              {% endif %}
+            {% endfor %}
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center justify-content-between mt-3 gap-2">
+      <button class="btn btn-upload d-inline-flex align-items-center gap-2">
+        <i data-lucide="shield" style="width: 16px; height: 16px;"></i>
+        <span>Upload securely</span>
+      </button>
+      <span class="upload-note">Maximum 20 MB. Allowed types: PDF, TXT, PNG, JPG/JPEG, DOCX, CSV, ZIP.</span>
+    </div>
+  </form>
+</div>
+
+<!-- File Repository Table -->
+<div class="dashboard-card p-0 overflow-hidden">
+  <div class="p-3 border-bottom" style="border-color: var(--card-border) !important;">
+    <div class="card-section-title mb-0">
+      <i data-lucide="files" style="width: 20px; height: 20px; color: var(--cyan-accent);"></i>
+      <span>Your accessible files</span>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-custom">
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Owner</th>
+          <th>Recipient</th>
+          <th>Sensitivity</th>
+          <th>Size</th>
+          <th>SHA-256</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td class="filename-cell">
+            <div class="d-flex align-items-center gap-2">
+              <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--cyan-accent);"></i>
+              <span>{{ f['original_name'] }}</span>
+            </div>
+          </td>
+          <td class="owner-cell">{{ f['owner_name'] }}</td>
+          <td>
+            {% if f['recipient_id'] == 'all' %}
+              <span class="badge text-bg-info">🌐 Everyone</span>
+            {% elif f['recipient_id'] == 'group:engineering' %}
+              <span class="badge-team">Engineering Team</span>
+            {% elif f['recipient_id'] == 'group:sales' %}
+              <span class="badge-team">Sales Team</span>
+            {% elif f['recipient_name'] %}
+              <span class="text-white">{{ f['recipient_name'] }}</span>
+            {% else %}
+              <span class="text-secondary small">Private</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if f['sensitivity'] == 'confidential' %}
+              <span class="badge-confidential">Confidential</span>
+            {% elif f['sensitivity'] == 'internal' %}
+              <span class="badge-internal">Internal</span>
+            {% else %}
+              <span class="badge-public">Public</span>
+            {% endif %}
+          </td>
+          <td class="size-cell">{{ (f['size_bytes'] / 1024)|round(1) }} KB</td>
+          <td><span class="hash-cell" title="{{ f['sha256'] }}">{{ f['sha256'][:12] }}…</span></td>
+          <td class="text-end">
+            <a class="btn-download" href="{{ url_for('download_file', file_id=f['id']) }}">
+              <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+              <span>Download</span>
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center py-4 text-secondary">No files available yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+{% endblock %}

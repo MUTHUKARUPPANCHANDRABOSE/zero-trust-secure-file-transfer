@@ -1,0 +1,5 @@
+body { background: #f6f8fb; }
+.hero { background: #fff; border: 1px solid #e4e8ef; }
+.form-card { max-width: 560px; margin: 2rem auto; background: #fff; padding: 2rem; border: 1px solid #e4e8ef; border-radius: 1rem; }
+.card { border-color: #e4e8ef; }
+code { overflow-wrap: anywhere; }

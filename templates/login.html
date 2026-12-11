@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  :root {
+    --card-surface: #111827;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --input-bg: #0B0F17;
+    --border-glow: rgba(56, 189, 248, 0.4);
+    --cyan-accent: #38BDF8;
+    --text-muted: #94A3B8;
+  }
+
+  .login-container {
+    min-height: calc(75vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+  }
+
+  .form-card {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 430px;
+    padding: 2.25rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan-accent), transparent);
+  }
+
+  .login-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--cyan-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .form-card h2 {
+    color: #F8FAFC;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 0.25rem;
+  }
+
+  .login-sub {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .form-label {
+    color: #CBD5E1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-control {
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: #F8FAFC;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-control:focus {
+    background-color: var(--input-bg);
+    border-color: var(--cyan-accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    color: #FFFFFF;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #0284C7 0%, #0369A1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #0369A1 0%, #075985 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+  }
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div class="login-container">
+  <div class="form-card">
+    <div class="login-icon-box">
+      <i data-lucide="lock" style="width: 22px; height: 22px;"></i>
+    </div>
+
+    <h2>Login</h2>
+    <p class="login-sub">Enter credentials to proceed with Zero-Trust authentication</p>
+
+    <form method="post">
+      <label class="form-label">Username</label>
+      <input class="form-control mb-3" name="username" placeholder="Enter username" required autofocus>
+
+      <label class="form-label">Password</label>
+      <input class="form-control mb-3" type="password" name="password" placeholder="••••••••" required>
+
+      <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2">
+        <span>Continue to MFA</span>
+        <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+{% endblock %}
